@@ -150,7 +150,7 @@ export default function VideoForm({ videos, statuses, L, saveVideo, openId, onOp
         return;
       }
     }
-    if (!String(form.start_date ?? "").trim()) {
+    if (mode === "new" && !String(form.start_date ?? "").trim()) {
       setErr("Please enter the Start Date.");
       return;
     }
@@ -379,7 +379,7 @@ export default function VideoForm({ videos, statuses, L, saveVideo, openId, onOp
           </div>
         </div>
 
-        {err && <div className="form-error" role="alert">{err}</div>}
+        {err && <div className="form-error" role="alert" style={{position:"sticky",bottom:90,zIndex:2,background:"#fff"}}>{err}</div>}
 
         <div className="savebar">
           <div className="savebar-in">

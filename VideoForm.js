@@ -90,7 +90,7 @@ export default function VideoForm({ videos, statuses, L, saveVideo, openId, onOp
     setMode("new"); setEditingId(null); setOriginal(f); setForm(f); setAdding({}); setComment(""); setErr("");
   }
   function startEdit(v) {
-    const editStages = v?.month === "2026-10" ? OCTOBER_STAGES : STAGES;
+    const editStages = ["2026-10", "2026-11", "2026-12"].includes(v?.month) ? OCTOBER_STAGES : STAGES;
     const f = toForm(v, editStages);
     setMode("edit"); setEditingId(v.id); setOriginal({ ...f, _stamp: v.updated_at }); setForm(f); setAdding({}); setComment(""); setErr("");
     if (onMonthChange) onMonthChange(v?.month || thisMonth());

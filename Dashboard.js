@@ -545,7 +545,7 @@ function ApproverPanel({ rows, L, onDrill }) {
 function leaderForVideo(v) {
   // October and November use the leader assigned in their uploaded master sheets.
   // September retains its original maker-to-leader mapping.
-  if (v.month === "2026-10" || v.month === "2026-11") return String(v.leader || "").trim() || "Not mapped";
+  if (["2026-10", "2026-11", "2026-12"].includes(v.month)) return String(v.leader || "").trim() || "Not mapped";
   return MAKER_LEADER_MAPPING[v.maker] || "Not mapped";
 }
 

@@ -34,9 +34,9 @@ export default function Home() {
   const { videos, statuses, loading, error, live, reload, saveVideo, loadHistory, loadAudit } = useTracker();
   const L = useMemo(() => makeLogic(statuses), [statuses]);
   const LOct = useMemo(() => makeLogic(statuses, OCTOBER_STAGES), [statuses]);
-  const [tab, setTab] = useState("november");
+  const [tab, setTab] = useState("december");
   const [openId, setOpenId] = useState(null);
-  const [editMonth, setEditMonth] = useState("2026-11");
+  const [editMonth, setEditMonth] = useState("2026-12");
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState("");
@@ -72,10 +72,12 @@ export default function Home() {
     const p = new URLSearchParams(window.location.search);
     if (p.get("video")) setTab("update");
     else if (p.get("tab") === "update") setTab("update");
+    else if (p.get("tab") === "december") setTab("december");
+    else if (p.get("tab") === "september") setTab("september");
     else if (p.get("tab") === "october") setTab("october");
     else if (p.get("tab") === "november") setTab("november");
     else if (p.get("tab") === "audit") setTab("audit");
-    else setTab("november");
+    else setTab("december");
   }, []);
 
   useEffect(() => {
@@ -106,7 +108,7 @@ export default function Home() {
 
   const signOut = async () => {
     if (supabase) await supabase.auth.signOut();
-    setTab("november");
+    setTab("december");
     setOpenId(null);
   };
 
@@ -137,10 +139,11 @@ export default function Home() {
             <span className={"live" + (live ? " on" : "")} title={live ? "Live: updates appear automatically" : "Connecting…"}>
               <i />{live ? "Live" : "Connecting"}
             </span>
-            <nav className="tabs" role="tablist">
-              <button role="tab" className="tab" aria-selected={tab === "september"} onClick={() => goTab("september")}>September Dashboard</button>
-              <button role="tab" className="tab tab-oct" aria-selected={tab === "october"} onClick={() => goTab("october")}>October Dashboard</button>
-              <button role="tab" className="tab tab-oct" aria-selected={tab === "november"} onClick={() => goTab("november")}>November Dashboard</button>
+            <nav className="tabs month-tabs" role="tablist" aria-label="Tracker month">
+              <button role="tab" className="tab tab-dec" aria-selected={tab === "december"} onClick={() => goTab("december")}>December <span className="current-month">Current</span></button>
+              <button role="tab" className="tab" aria-selected={tab === "september"} onClick={() => goTab("september")}>September</button>
+              <button role="tab" className="tab tab-oct" aria-selected={tab === "october"} onClick={() => goTab("october")}>October</button>
+              <button role="tab" className="tab tab-oct" aria-selected={tab === "november"} onClick={() => goTab("november")}>November</button>
               <button role="tab" className="tab" aria-selected={tab === "update"} onClick={updateTab}>Add / Update</button>
               {isAdmin && <button role="tab" className="tab tab-admin" aria-selected={tab === "audit"} onClick={() => goTab("audit")}>Admin Audit</button>}
             </nav>
@@ -167,6 +170,9 @@ export default function Home() {
         ) : tab === "september" ? (
           <Dashboard key={tab} videos={videos} statuses={statuses} L={L} loadHistory={loadHistory} month="2026-09" title="September Dashboard"
             onEdit={(id) => { setEditMonth("2026-09"); setOpenId(id); goTab("update"); }} />
+        ) : tab === "december" ? (
+          <Dashboard key={tab} videos={videos} statuses={statuses} L={LOct} stages={OCTOBER_STAGES} month="2026-12" title="December Dashboard" approverDashboard loadHistory={loadHistory}
+            onEdit={(id) => { setEditMonth("2026-12"); setOpenId(id); goTab("update"); }} />
         ) : tab === "november" ? (
           <Dashboard key={tab} videos={videos} statuses={statuses} L={LOct} stages={OCTOBER_STAGES} month="2026-11" title="November Dashboard" approverDashboard loadHistory={loadHistory}
             onEdit={(id) => { setEditMonth("2026-11"); setOpenId(id); goTab("update"); }} />
@@ -180,7 +186,7 @@ export default function Home() {
         ) : !user ? (
           <SignInPrompt onSignIn={signIn} error={authError} signingIn={signingIn} />
         ) : (
-          <VideoForm videos={videos} statuses={statuses} L={["2026-10","2026-11"].includes(editMonth) ? LOct : L} stages={["2026-10","2026-11"].includes(editMonth) ? OCTOBER_STAGES : undefined} october={["2026-10","2026-11"].includes(editMonth)} saveVideo={saveVideo}
+          <VideoForm videos={videos} statuses={statuses} L={["2026-10","2026-11","2026-12"].includes(editMonth) ? LOct : L} stages={["2026-10","2026-11","2026-12"].includes(editMonth) ? OCTOBER_STAGES : undefined} october={["2026-10","2026-11","2026-12"].includes(editMonth)} saveVideo={saveVideo}
             openId={openId} onOpenHandled={() => setOpenId(null)} identity={identity} isAdmin={isAdmin} onMonthChange={(m) => setEditMonth(m)} />
         )}
       </main>

@@ -141,9 +141,9 @@ export default function Home() {
             </span>
             <nav className="tabs month-tabs" role="tablist" aria-label="Tracker month">
               <button role="tab" className="tab tab-dec" aria-selected={tab === "december"} onClick={() => goTab("december")}>December <span className="current-month">Current</span></button>
-              <button role="tab" className="tab" aria-selected={tab === "september"} onClick={() => goTab("september")}>September</button>
-              <button role="tab" className="tab tab-oct" aria-selected={tab === "october"} onClick={() => goTab("october")}>October</button>
               <button role="tab" className="tab tab-oct" aria-selected={tab === "november"} onClick={() => goTab("november")}>November</button>
+              <button role="tab" className="tab tab-oct" aria-selected={tab === "october"} onClick={() => goTab("october")}>October</button>
+              <button role="tab" className="tab" aria-selected={tab === "september"} onClick={() => goTab("september")}>September</button>
               <button role="tab" className="tab" aria-selected={tab === "update"} onClick={updateTab}>Add / Update</button>
               {isAdmin && <button role="tab" className="tab tab-admin" aria-selected={tab === "audit"} onClick={() => goTab("audit")}>Admin Audit</button>}
             </nav>
